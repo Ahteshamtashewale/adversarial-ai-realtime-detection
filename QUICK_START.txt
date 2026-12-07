@@ -1,0 +1,37 @@
+ADVERSARIAL AI + REAL-TIME NETWORK DETECTION
+
+1. Install Python dependencies:
+   pip install -r requirements.txt
+
+2. Windows packet capture:
+   Install Npcap from the official Nmap/Npcap installer.
+   Run the backend terminal as Administrator for live capture permissions.
+
+3. Start backend:
+   run_backend.bat
+
+4. Start dashboard in a second terminal:
+   run_dashboard.bat
+
+5. Open Streamlit in the browser.
+   Create an account on first use, or log in with an existing account.
+   Sidebar -> Monitoring Mode -> Real-Time Network Monitor
+   Select the network interface -> Start Live Detection.
+
+6. Original workflow:
+   Sidebar -> Monitoring Mode -> Adversarial AI Lab
+   The original image attack/defense flow remains available.
+
+7. Financial transaction lab:
+   Sidebar -> Monitoring Mode -> Financial Transaction Lab
+   Select the included demo/stress-test CSV or upload a labeled CSV, set the evasion budget, and run the comparison.
+   Included synthetic datasets: data/financial_transactions_demo.csv and data/financial_transactions_stress_test.csv.
+
+IMPORTANT:
+- Accounts are stored locally in auth_users.db with salted password hashes.
+- Backend API access requires a login; sessions expire after 8 hours and end when the backend restarts.
+- Financial CSV samples contain synthetic data only; the fraud model and evasion results are for education, not production decisions.
+- Live capture is passive and intended only for networks you are authorized to monitor.
+- The detector does not generate attack traffic or block attackers.
+- IP addresses shown are observed source addresses; an IP alone does not prove the real-world identity of an attacker.
+- If Scapy/Npcap permissions are unavailable, the real-time monitor will show the capture error rather than pretending to have live data.

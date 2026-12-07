@@ -1,0 +1,17 @@
+Flask>=3.1,<4
+flask-cors>=6.0,<7
+gunicorn>=23.0,<24
+python-dotenv>=1.0,<2
+streamlit>=1.60,<2
+requests>=2.32,<3
+numpy>=2.0,<3
+pandas>=2.2,<4
+pillow>=11,<13
+torch>=2.6,<3
+torchvision>=0.21,<1
+scikit-learn>=1.6,<2
+pymongo>=4.10,<5
+foolbox>=3.3,<4
+grad-cam>=1.5,<2
+autoattack @ git+https://github.com/fra31/auto-attack@a39220048b3c9f2cca9a4d3a54604793c68eca7e
+scapy>=2.6,<3

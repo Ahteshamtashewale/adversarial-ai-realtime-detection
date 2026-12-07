@@ -13,9 +13,14 @@ load_dotenv()
 
 st.set_page_config(page_title="Adversarial AI Defense Platform", layout="wide")
 
+try:
+    secret_backend_url = st.secrets.get("BACKEND_URL")
+except (AttributeError, FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
+    secret_backend_url = None
+
 BACKEND_URL = os.getenv(
     "BACKEND_URL",
-    st.secrets.get("BACKEND_URL", "http://127.0.0.1:5000"),
+    secret_backend_url or "http://127.0.0.1:5000",
 ).rstrip("/")
 
 

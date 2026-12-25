@@ -11,7 +11,11 @@ from financial_lab import FEATURES, TARGET, run_transaction_experiment
 
 load_dotenv()
 
-st.set_page_config(page_title="Adversarial AI Defense Platform", layout="wide")
+st.set_page_config(
+    page_title="Adversarial AI Defense Platform",
+    page_icon=":material/shield:",
+    layout="wide",
+)
 
 try:
     secret_backend_url = st.secrets.get("BACKEND_URL")
@@ -39,33 +43,39 @@ def api_request(method, path, **kwargs):
 # --- Dark Theme CSS ---
 st.markdown("""
 <style>
-    /* Main app dark background */
+    /* Main app surface */
     .stApp {
-        background-color: #0e1117;
-        color: #fafafa;
+        background:
+            linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px),
+            #111315;
+        background-size: 32px 32px;
+        color: #f4f5f6;
     }
-    
-    /* Sidebar styling */
+
+    /* Keep the sidebar quiet and operational */
     section[data-testid="stSidebar"] {
-        background-color: #1a1a2e;
+        border-right: 1px solid #34383d;
     }
-    
-    /* Banner */
+
+    /* Page banner */
     .banner {
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-        padding: 1.5rem 2rem;
-        border-radius: 12px;
-        border-bottom: 3px solid #e94560;
-        margin-bottom: 1.5rem;
+        background: #1a1d20;
+        padding: 1.35rem 1.5rem;
+        border-radius: 8px;
+        border: 1px solid #34383d;
+        border-left: 4px solid #f05a3c;
+        margin-bottom: 1.25rem;
     }
     .banner h1 {
         margin: 0;
-        font-size: 2rem;
-        color: #fafafa;
+        font-size: 1.85rem;
+        color: #f4f5f6;
+        letter-spacing: 0;
     }
     .banner p {
-        margin: 0.3rem 0 0 0;
-        color: #a0a0b0;
+        margin: 0.35rem 0 0 0;
+        color: #adb2b8;
         font-size: 0.95rem;
     }
     
@@ -137,19 +147,37 @@ st.markdown("""
         border-bottom: 1px solid #333;
     }
 
-    /* Run button enhancement */
+    /* Inputs and actions */
+    [data-testid="stFileUploader"] {
+        border: 1px dashed #4a4f55;
+        border-radius: 8px;
+        padding: 0.25rem;
+    }
     .stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, #e94560, #c23152) !important;
-        border: none !important;
-        font-weight: 600 !important;
+        background: #f05a3c !important;
+        border: 1px solid #f05a3c !important;
+        font-weight: 700 !important;
+    }
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 0.5rem;
+    }
+    .stTabs [data-baseweb="tab"] {
+        height: 2.75rem;
     }
 </style>
 """, unsafe_allow_html=True)
 
 # --- Login / registration ---
 if not st.session_state.get("auth_token"):
-    st.markdown("## Sign in to continue")
-    st.caption("Create an account the first time, or sign in with your existing account.")
+    st.markdown(
+        '<div class="banner" style="max-width: 720px; margin: 3rem auto 1.25rem auto;">'
+        '<h1>Adversarial AI Defense Platform</h1>'
+        '<p>Robustness testing for images, financial transactions and live network traffic.</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown('<div style="max-width: 720px; margin: 0 auto 0.5rem auto;"><h2>Sign in to continue</h2></div>', unsafe_allow_html=True)
+    st.markdown('<div style="max-width: 720px; margin: 0 auto;">', unsafe_allow_html=True)
     login_tab, register_tab = st.tabs(["Log in", "Create account"])
 
     with login_tab:
@@ -199,6 +227,7 @@ if not st.session_state.get("auth_token"):
                         st.error(payload.get("error", "Account creation failed."))
                 except requests.RequestException as exc:
                     st.error(f"Backend unavailable: {exc}")
+    st.markdown('</div>', unsafe_allow_html=True)
     st.stop()
 
 st.sidebar.caption(f"Signed in as {st.session_state.get('auth_username', 'user')}")
@@ -214,16 +243,16 @@ if st.sidebar.button("Log out", width="stretch"):
 # --- Banner ---
 st.markdown("""
 <div class="banner">
-    <h1>🛡️ Adversarial AI Attack & Defense Platform</h1>
+    <h1>Adversarial AI Attack &amp; Defense Platform</h1>
     <p>Upload an image, choose an attack and defense, and visualize model robustness in real time.</p>
 </div>
 """, unsafe_allow_html=True)
 
 # --- Sidebar controls ---
-st.sidebar.header("⚙️ Controls")
+st.sidebar.header("Controls")
 
 app_mode = st.sidebar.radio(
-    "🧭 Monitoring Mode",
+    "Monitoring mode",
     ["Adversarial AI Lab", "Financial Transaction Lab", "Real-Time Network Monitor"],
     help="Choose image robustness, transaction fraud robustness, or authorized passive network monitoring."
 )
@@ -261,21 +290,20 @@ else:
 
 if app_mode == "Adversarial AI Lab":
     attack_choice = st.sidebar.selectbox(
-        "⚔️ Select Attack",
+        "Select attack",
         ["FGSM", "PGD", "DeepFool", "C&W", "AutoAttack"]
     )
 
     defense_choice = st.sidebar.selectbox(
-        "🛡️ Select Defense",
+        "Select defense",
         ["None", "Input Denoising", "Randomized Smoothing", "Adversarial Training"]
     )
 
-    epsilon = st.sidebar.slider("🎯 Epsilon (attack budget)", 0.01, 2.0, 0.03, 0.01)
+    epsilon = st.sidebar.slider("Epsilon (attack budget)", 0.01, 2.0, 0.03, 0.01)
 
-    run_button = st.sidebar.button("▶ Run Attack + Defense", type="primary")
+    run_button = st.sidebar.button("Run attack + defense", icon=":material/play_arrow:", type="primary", width="stretch")
 # --- Sidebar: Recent Results ---
-st.sidebar.markdown("---")
-st.sidebar.header("📊 Recent Results")
+st.sidebar.header("Recent results")
 try:
     recent_resp = api_request("GET", "/results/recent", timeout=3)
     if recent_resp.status_code == 200:
@@ -470,11 +498,11 @@ if app_mode == "Real-Time Network Monitor":
         st.metric("Monitor", "RUNNING" if running else "STOPPED")
     with c3:
         if running:
-            if st.button("⏹ Stop Monitor", type="secondary", width="stretch"):
+            if st.button("Stop monitor", icon=":material/stop:", type="secondary", width="stretch"):
                 api_request("POST", "/realtime/stop", timeout=3)
                 st.rerun()
         else:
-            if st.button("▶ Start Live Detection", type="primary", width="stretch"):
+            if st.button("Start live detection", icon=":material/play_arrow:", type="primary", width="stretch"):
                 payload = {} if interface == "Default interface" else {"interface": interface}
                 try:
                     r = api_request("POST", "/realtime/start", json=payload, timeout=5)
@@ -507,7 +535,7 @@ if app_mode == "Real-Time Network Monitor":
         m4.metric("Alerts", len(events))
         m5.metric("High severity", high)
 
-        st.markdown('<div class="section-header">🚨 Live Threat Alerts</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header">Live threat alerts</div>', unsafe_allow_html=True)
         if events:
             table = pd.DataFrame(events)
             cols = ["timestamp", "source_ip", "destination_ip", "attack_type", "severity", "confidence", "protocol", "destination_port", "status", "evidence"]
@@ -516,7 +544,7 @@ if app_mode == "Real-Time Network Monitor":
         else:
             st.info("No suspicious traffic detected yet. Start the monitor and wait for live traffic analysis.")
 
-        st.markdown('<div class="section-header">🌐 Top Source IPs</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header">Top source IPs</div>', unsafe_allow_html=True)
         top = data.get("top_sources", [])
         if top:
             st.dataframe(pd.DataFrame(top), hide_index=True)
@@ -525,14 +553,14 @@ if app_mode == "Real-Time Network Monitor":
 
         left, right = st.columns(2)
         with left:
-            st.markdown('<div class="section-header">📡 Protocol Distribution</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-header">Protocol distribution</div>', unsafe_allow_html=True)
             protos = data.get("protocols", {})
             if protos:
                 st.bar_chart(pd.DataFrame(list(protos.items()), columns=["Protocol", "Packets"]).set_index("Protocol"))
             else:
                 st.caption("Waiting for packets…")
         with right:
-            st.markdown('<div class="section-header">🔎 Detection Logic</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-header">Detection logic</div>', unsafe_allow_html=True)
             st.markdown("""
             - **SYN Flood / DoS:** high SYN rate from one source
             - **UDP Flood:** high UDP packet rate from one source
@@ -548,9 +576,15 @@ if app_mode == "Real-Time Network Monitor":
 if uploaded_file is not None:
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown('<div class="section-header">📤 Uploaded Image</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header">Uploaded image</div>', unsafe_allow_html=True)
         image = Image.open(uploaded_file)
-        st.image(image)
+        with st.container(border=True):
+            st.image(
+                image,
+                caption="Source image for adversarial analysis",
+                width="stretch",
+                alt="Source image uploaded for adversarial analysis",
+            )
 
     if run_button:
         attack_endpoints = {
@@ -671,9 +705,21 @@ if uploaded_file is not None:
                 
                 cam_col1, cam_col2 = st.columns(2)
                 with cam_col1:
-                    st.image(clean_cam_img, caption="Clean Image Attention")
+                    with st.container(border=True):
+                        st.image(
+                            clean_cam_img,
+                            caption="Clean model attention",
+                            width="stretch",
+                            alt="Grad-CAM heatmap showing model attention on the clean image",
+                        )
                 with cam_col2:
-                    st.image(adv_cam_img, caption="Adversarial Image Attention")
+                    with st.container(border=True):
+                        st.image(
+                            adv_cam_img,
+                            caption="Adversarial model attention",
+                            width="stretch",
+                            alt="Grad-CAM heatmap showing model attention on the adversarial image",
+                        )
             except Exception as e:
                 st.warning(f"⚠️ Could not generate Grad-CAM heatmaps: {e}")
 
@@ -683,4 +729,11 @@ if uploaded_file is not None:
         st.json(result)
 
 else:
-    st.info("👆 Upload an image from the sidebar to get started.")
+    st.markdown(
+        '<div class="banner">'
+        '<h1>Adversarial image workspace</h1>'
+        '<p>Upload an image from the sidebar, select an attack and defense, then compare model behavior.</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    st.caption("Supported formats: JPG, JPEG and PNG")
